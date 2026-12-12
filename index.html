@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehendi Mahal - Book Mehndi Artists at Home 🌿</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#home" class="logo">Mehendi<span>Mahal</span> 🌿</a>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#shop">Designs</a>
+      <button class="nav-btn" onclick="openFavModal()">❤️ Saved <span class="nav-count" id="favCount">0</span></button>
+      <button class="nav-btn" onclick="openTrackModal()">My Bookings 📅</button>
+      <button class="nav-btn nav-login-btn" id="navLoginBtn" onclick="openLoginModal()">Login 🌿</button>
+    </div>
+  </nav>
+
+  <!-- LOGIN LOCK OVERLAY -->
+  <div class="lock" id="lockScreen">
+    <div class="lock-box">
+      <div class="emoji-lg">🔒</div>
+      <h2>Please Login First</h2>
+      <p>To search, view designs, save favourites or book an artist,<br>please login to Mehendi Mahal.</p>
+      <button class="btn-pink" onclick="goLogin()">Login Now 🌿</button>
+      <p class="cancel-link" onclick="closeModal('lockScreen')">Cancel</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <span class="promo-badge">✨ FLAT 25% OFF ON YOUR FIRST BOOKING · CODE FIRST25</span>
+      <h1>Beautiful Mehndi,<br><span>At Your Doorstep</span> 🌿</h1>
+      <p class="hero-sub">Trained artists · 100% natural henna · Bridal, Arabic, Party & Kids designs</p>
+
+      <div class="search-box">
+        <input id="homeSearch" placeholder="Search designs... Bridal, Arabic, Kids, Feet" onkeyup="if(event.key==='Enter') checkLoginAndSearch()">
+        <button onclick="checkLoginAndSearch()">Search 🔍</button>
+      </div>
+
+      <p id="searchResult" class="search-feedback"></p>
+      <p class="lock-hint" id="heroLockHint">🔒 Login is required to view designs & book an artist</p>
+    </div>
+  </header>
+
+  <!-- POPULAR -->
+  <section class="section">
+    <h2>🔥 Most Loved Designs</h2>
+    <p class="sub">Top-rated mehndi styles chosen by our brides & customers</p>
+    <div class="cards" id="homeProducts"></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how-section">
+    <h2>How It Works</h2>
+    <p class="sub">Your mehndi, booked in under a minute</p>
+    <div class="how-grid">
+      <div class="how-card"><span>🎨</span><b>Pick a design</b><p>Browse styles and see ratings & reviews.</p></div>
+      <div class="how-card"><span>📅</span><b>Choose date & slot</b><p>Live slot availability, no phone calls.</p></div>
+      <div class="how-card"><span>🏠</span><b>Artist arrives</b><p>At your home or at our studio, on time.</p></div>
+    </div>
+  </section>
+
+  <!-- ALL SERVICES -->
+  <section class="section shop-section" id="shop">
+    <h2>🌿 All Mehndi Designs & Packages</h2>
+    <p class="sub">Prices are per person. Book multiple people in one slot.</p>
+
+    <div class="shop-bar">
+      <button class="active" onclick="filterShop('all', this)">All</button>
+      <button onclick="filterShop('Bridal', this)">Bridal</button>
+      <button onclick="filterShop('Arabic', this)">Arabic</button>
+      <button onclick="filterShop('Party', this)">Party</button>
+      <button onclick="filterShop('Kids', this)">Kids</button>
+    </div>
+    <div class="shop-toolbar">
+      <span id="shopCount" class="shop-count"></span>
+      <select id="sortSelect" class="sort-select" onchange="changeSort(this.value)">
+        <option value="popular">Sort: Featured</option>
+        <option value="rating">Top Rated</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="quick">Quickest First</option>
+      </select>
+    </div>
+
+    <div class="cards" id="shopProducts"></div>
+  </section>
+
+  <!-- LOGIN / ACCOUNT MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <span class="close-x" onclick="closeModal('loginModal')">✕</span>
+
+      <div id="authView">
+        <h2>Welcome to Mehendi Mahal 🌿</h2>
+        <p class="box-sub">Login or create an account to book your artist</p>
+        <div class="tabs">
+          <button id="tabLogin" class="active" onclick="setAuthTab('login')">Login</button>
+          <button id="tabSignup" onclick="setAuthTab('signup')">Sign Up</button>
+        </div>
+        <input id="authName" type="text" placeholder="Your Name (optional)" style="display:none" autocomplete="name">
+        <input id="email" type="email" placeholder="Email Address (e.g. name@gmail.com)" autocomplete="email">
+        <input id="pass" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" onkeyup="if(event.key==='Enter') submitAuth()">
+        <button class="btn-full" id="authSubmit" onclick="submitAuth()">Login ✨</button>
+        <p id="loginMsg" class="login-msg"></p>
+      </div>
+
+      <div id="accountView" style="display:none">
+        <div class="emoji-lg">🌿</div>
+        <h2 id="accHello">Hello!</h2>
+        <p class="box-sub" id="accEmail"></p>
+        <div class="confirm-card">
+          <p>Status: <b style="color:#16a34a;">● Active Member</b></p>
+          <p>Bookings: <b id="accBookings">0</b> &nbsp;|&nbsp; Saved: <b id="accFav">0</b></p>
+        </div>
+        <input id="accName" placeholder="Full Name">
+        <input id="accPhone" placeholder="10-Digit Mobile Number" maxlength="10">
+        <input id="accAddress" placeholder="Default Address & Pincode">
+        <button class="btn-full" onclick="saveProfile()">Save Profile 💾</button>
+        <button class="btn-outline full-w" onclick="logoutUser()">Logout 🚪</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY BOOKINGS / TRACK MODAL -->
+  <div class="modal" id="trackModal">
+    <div class="modal-box track-modal-box">
+      <span class="close-x" onclick="closeModal('trackModal')">✕</span>
+      <h2>📅 Track Your Booking</h2>
+      <p class="box-sub">Enter a Booking ID, or pick from your bookings below</p>
+      <input id="trackInput" placeholder="Enter Booking ID - e.g. MEHNDI1001" onkeyup="if(event.key==='Enter') trackBooking()">
+      <button class="btn-full" onclick="trackBooking()">Track Booking 🔍</button>
+      <div id="trackResult" class="track-result"></div>
+      <h3 class="orders-title">🧾 My Bookings</h3>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- SAVED DESIGNS MODAL -->
+  <div class="modal" id="favModal">
+    <div class="modal-box cart-modal-box">
+      <span class="close-x" onclick="closeModal('favModal')">✕</span>
+      <h2>❤️ Saved Designs</h2>
+      <div id="favItemsList" class="cart-items-list"></div>
+    </div>
+  </div>
+
+  <!-- DESIGN DETAIL MODAL -->
+  <div class="modal" id="detailModal">
+    <div class="modal-box">
+      <span class="close-x" onclick="closeModal('detailModal')">✕</span>
+      <img id="mImg" alt="Mehndi design">
+      <span class="modal-tag" id="mTag"></span>
+      <h3 id="mName"></h3>
+      <p class="modal-rating" id="mRating"></p>
+      <p id="mDesc" class="modal-desc"></p>
+      <p class="modal-price-row">
+        <b id="mPrice"></b>
+        <span id="mOld"></span>
+        <small class="per-person"> / person</small>
+      </p>
+      <p id="mDuration" class="stock-note"></p>
+      <div class="modal-btns">
+        <button class="btn-pink" onclick="bookFromModal()">Book Now 📅</button>
+      </div>
+
+      <div class="reviews">
+        <h4>⭐ Customer Reviews</h4>
+        <div id="reviewsList"></div>
+        <div class="review-form">
+          <select id="revRating" class="styled-select">
+            <option value="5">⭐⭐⭐⭐⭐ Loved it</option>
+            <option value="4">⭐⭐⭐⭐ Great</option>
+            <option value="3">⭐⭐⭐ Okay</option>
+            <option value="2">⭐⭐ Not great</option>
+            <option value="1">⭐ Poor</option>
+          </select>
+          <input id="revComment" placeholder="Write a short review (optional)" maxlength="500">
+          <button class="btn-outline full-w" onclick="submitReview()">Post Review ✍️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="bookModal">
+    <div class="modal-box book-box">
+      <span class="close-x" onclick="closeModal('bookModal')">✕</span>
+      <h2>📅 Book Your Artist</h2>
+      <p class="box-sub" id="bkService"></p>
+
+      <div class="form-row">
+        <label>People</label>
+        <div class="qty-controls big">
+          <button onclick="changePeople(-1)">−</button><b id="bkPeople">1</b><button onclick="changePeople(1)">+</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Where?</label>
+        <div class="seg">
+          <button id="visitHome" class="active" onclick="setVisit('Home Visit')">🏠 Home Visit</button>
+          <button id="visitStudio" onclick="setVisit('At Studio')">🏬 At Studio</button>
+        </div>
+      </div>
+
+      <div class="form-row col">
+        <label>Date</label>
+        <input id="bkDate" type="date" onchange="loadSlots()">
+      </div>
+      <div class="form-row col">
+        <label>Time slot</label>
+        <div id="slotGrid" class="slot-grid"><p class="muted">Pick a date to see available slots</p></div>
+      </div>
+
+      <input id="custName" placeholder="Full Name">
+      <input id="custPhone" placeholder="10-Digit Mobile Number" maxlength="10" inputmode="numeric">
+      <input id="custAddress" placeholder="Full Address & Pincode (for Home Visit)">
+      <input id="custNotes" placeholder="Notes: design idea, reference, allergies (optional)" maxlength="300">
+
+      <div class="coupon-row">
+        <input id="couponInput" placeholder="Coupon code" onkeyup="if(event.key==='Enter') applyCoupon()">
+        <button class="btn-outline" onclick="applyCoupon()">Apply</button>
+      </div>
+      <div id="couponChips" class="coupon-chips"></div>
+
+      <div class="cart-summary">
+        <div class="summary-row"><span id="sumLabel">Service</span><b id="sumSub">₹0</b></div>
+        <div class="summary-row" id="discountRow" style="display:none"><span id="discountLabel">Discount</span><b id="sumDisc" style="color:#16a34a;">-₹0</b></div>
+        <div class="summary-row"><span>Travel fee</span><span id="sumTravel" style="font-weight:700;">FREE</span></div>
+        <div class="summary-row total-row"><span>Total</span><b id="sumTotal">₹0</b></div>
+      </div>
+      <p id="freeTravelNote" class="free-ship-note"></p>
+
+      <select id="payMethod" class="styled-select">
+        <option value="Pay After Service (Cash)">💵 Pay After Service (Cash)</option>
+        <option value="UPI (GPay / PhonePe / Paytm)">📲 UPI (GPay / PhonePe / Paytm)</option>
+        <option value="Credit / Debit Card">💳 Credit / Debit Card</option>
+      </select>
+      <button class="btn-full" id="placeBtn" onclick="placeBooking()">Confirm Booking 🌿</button>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal" id="confirmModal">
+    <div class="modal-box">
+      <div class="emoji-lg">🎉</div>
+      <h2>Booking Confirmed!</h2>
+      <p class="box-sub">Thank you for choosing Mehendi Mahal 🌿</p>
+      <div class="confirm-card">
+        <p>Booking ID: <b id="confId" class="highlight-pink"></b></p>
+        <p>Service: <b id="confService"></b></p>
+        <p>When: <b id="confWhen"></b></p>
+        <p>Total: <b id="confTotal"></b></p>
+        <p>Payment: <b id="confPay"></b></p>
+      </div>
+      <button class="btn-full" onclick="closeConfirmAndTrack()">Track My Booking 📅</button>
+      <button class="btn-outline full-w" onclick="closeModal('confirmModal')">Continue Browsing</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>Made with 🌿 by Mehendi Mahal | © 2026 · Photos: Unsplash</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
