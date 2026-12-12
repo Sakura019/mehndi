@@ -1,12 +1,8 @@
-/* =====================================================================
-   MEHENDI MAHAL FRONTEND
-   No services, prices, bookings or DB code lives here.
-   Everything goes through ONE Supabase Edge Function: POST { action, ... }
-   ===================================================================== */
+
 
 const CONFIG = {
-  API_URL: "https://vixninanoadzvwurimnm.supabase.co/functions/v1/api",
-  LOCK_BROWSING: true // true = login needed to search / view designs
+  API_URL: "https://vixninanoadzvwurimnm.supabase.co/functions/v1/mapi",
+  LOCK_BROWSING: true 
 };
 
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1557151331-5d93debb2e9f?w=800&q=80";
